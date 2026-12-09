@@ -64,11 +64,16 @@ So the customers leave in the order $2, 4, 1, 3$.
 **Language:** Python  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-09T15:49:04.040Z  
+**Submitted:** 2026-12-09T15:49:33.107Z  
 
 ```py
 # cook your dish here
-
+t = int(input())
+for _ in range(t):
+    n = int(input())
+    a = list(map(int, input().split()))
+    order = sorted(range(n), key=lambda i: (a[i], i))
+    print(' '.join(str(i+1) for i in order))
 ```
 
 ---

@@ -62,22 +62,18 @@ row 2: 01
 
 **Language:** Python  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 19.1 MB (beats 84.57%)  
-**Submitted:** 2026-12-22T09:01:34.762Z  
+**Memory:** 19.3 MB (beats 5.69%)  
+**Submitted:** 2026-12-22T09:25:11.584Z  
 
 ```py
 class Solution:
     def kthGrammar(self, n: int, k: int) -> int:
         if n == 1:
             return 0
-        
-        half = 2 ** (n - 2)  # length of row n-1
-        
+        half = 2 ** (n - 2) 
         if k <= half:
-            # First half: same as row n-1
             return self.kthGrammar(n - 1, k)
         else:
-            # Second half: complement of row n-1
             return 1 - self.kthGrammar(n - 1, k - half)
 ```
 
